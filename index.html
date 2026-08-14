@@ -1,1009 +1,1281 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Somesh Lal Joshi | Building Brands, Driving Growth, Creating Demand.</title>
-  <meta name="description"
-    content="Somesh Lal Joshi is a Marketing Leader in Nepal with experience across insurance, technology, automotive and advertising industries — specializing in brand strategy, corporate communication, digital marketing and product marketing.">
-  <meta name="keywords"
-    content="Somesh Lal Joshi, Marketing Leader Nepal, Marketing Head Nepal, Brand Strategist Nepal, Marketing Consultant Nepal, Corporate Communication Nepal, Digital Marketing Nepal, Insurance Marketing Nepal">
-
-  <!-- Bootstrap 5 -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Font: Roboto across all weights/styles used for the type system -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500&display=swap"
-    rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-0: #050b18;
-      --bg-1: #0c1a33;
-      --bg-2: #15294d;
-      --bg-3: #1f3c68;
-      --bg-4: #2e5488;
-      --panel: #0f2040;
-      --panel-dim: #0a1730;
-
-      --paper: #0c1a33;
-      --paper-dim: #0f2040;
-      --ink: #EAF3FC;
-      /* primary light text on dark */
-      --ink-soft: #9FB9DC;
-      --on-accent: #04101f;
-
-      --red: #4FA3F7;
-      /* accent (formerly red) — now a bright blue */
-      --red-deep: #2E7BD6;
-      --yellow: #FFC629;
-      --line: rgba(234, 243, 252, .14);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      color: var(--ink);
-      font-family: 'Roboto', Arial, sans-serif;
-      font-weight: 400;
-      font-size: 1.08rem;
-      line-height: 1.65;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, .07), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(120, 175, 255, .22), transparent 46%),
-        radial-gradient(circle at 60% 92%, rgba(60, 110, 200, .30), transparent 55%),
-        linear-gradient(150deg, var(--bg-0) 0%, var(--bg-1) 30%, var(--bg-2) 55%, var(--bg-3) 78%, var(--bg-4) 100%);
-      background-attachment: fixed;
-      background-size: cover;
-    }
-
-    ::selection {
-      background: var(--yellow);
-      color: var(--on-accent);
-    }
-
-    .mono {
-      font-family: 'Roboto', Arial, sans-serif;
-      font-weight: 500;
-      letter-spacing: .1em;
-    }
-
-    .display {
-      font-family: 'Roboto', Arial, sans-serif;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-    }
-
-    .eyebrow {
-      font-family: 'Roboto', Arial, sans-serif;
-      font-weight: 600;
-      font-size: .75rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--red);
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 2px;
-      background: var(--red);
-      display: inline-block;
-    }
-
-    a {
-      color: var(--ink);
-    }
-
-    a:hover {
-      color: var(--red);
-    }
-
-    /* ---------- NAV ---------- */
-    .navbar {
-      background: rgba(5, 11, 24, .78);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 1rem 0;
-      transition: padding .25s ease;
-    }
-
-    .navbar.shrink {
-      padding: .55rem 0;
-    }
-
-    .brandmark {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: .02em;
-      color: var(--ink) !important;
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-    }
-
-    .brandmark .dot {
-      width: 10px;
-      height: 10px;
-      background: var(--red);
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 10px var(--red);
-    }
-
-    .navbar-nav .nav-link {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-      font-size: .82rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--ink-soft) !important;
-      padding: .4rem 1rem !important;
-      position: relative;
-    }
-
-    .navbar-nav .nav-link:hover {
-      color: var(--ink) !important;
-    }
-
-    .navbar-nav .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 1rem;
-      right: 1rem;
-      bottom: .1rem;
-      height: 2px;
-      background: var(--red);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .25s ease;
-    }
-
-    .navbar-nav .nav-link:hover::after {
-      transform: scaleX(1);
-    }
-
-    .btn-hire {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 700;
-      font-size: .78rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      background: var(--red);
-      color: var(--on-accent) !important;
-      padding: .55rem 1.1rem;
-      border-radius: 2px;
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .btn-hire:hover {
-      background: var(--yellow);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 6rem;
-      padding-bottom: 3rem;
-      position: relative;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-grid-name {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: clamp(3.2rem, 9vw, 7.2rem);
-      line-height: .88;
-      letter-spacing: -.01em;
-      text-transform: uppercase;
-      margin-bottom: 1.4rem;
-      color: var(--ink);
-    }
-
-    .hero-grid-name .line2 {
-      color: transparent;
-      -webkit-text-stroke: 2px var(--ink);
-    }
-
-    .cycle-wrap {
-      font-family: 'Roboto', sans-serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
-      color: var(--ink-soft);
-      min-height: 2.4em;
-      margin-bottom: 1.6rem;
-    }
-
-    .cycle-word {
-      color: var(--on-accent);
-      font-weight: 700;
-      position: relative;
-      display: inline-block;
-    }
-
-    .cycle-word::after {
-      content: "";
-      position: absolute;
-      left: -2px;
-      right: -2px;
-      bottom: 2px;
-      height: .5em;
-      background: var(--yellow);
-      z-index: -1;
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: markerSweep .5s ease forwards .15s;
-    }
-
-    @keyframes markerSweep {
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .hero p.lede {
-      max-width: 620px;
-      font-size: 1.2rem;
-      color: var(white);
-      font-weight: 300;
-    }
-
-    .photo-block {
-      position: relative;
-    }
-
-    .photo-frame {
-      position: relative;
-      border: 2px solid var(--ink);
-      padding: .5rem;
-      background: var(--panel);
-      max-width: 380px;
-      margin-left: auto;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      display: block;
-      filter: grayscale(35%) contrast(1.05) brightness(.96) saturate(1.05);
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .photo-frame::before {
-      content: "";
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: -14px;
-      bottom: -14px;
-      border: 2px solid var(--red);
-      z-index: -1;
-    }
-
-    .photo-tag {
-      position: absolute;
-      bottom: -16px;
-      left: -16px;
-      background: var(--red);
-      color: var(--on-accent);
-      font-family: 'Roboto', sans-serif;
-      font-weight: 600;
-      font-size: .72rem;
-      letter-spacing: .06em;
-      padding: .5rem .8rem;
-    }
-
-    /* ---------- MARQUEE ---------- */
-    .marquee-section {
-      background: var(--bg-1);
-      color: var(--ink);
-      padding: 1.1rem 0;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      border-top: 1px solid var(--line);
-    }
-
-    .marquee-track {
-      display: flex;
-      white-space: nowrap;
-      animation: scrollLeft 26s linear infinite;
-      width: max-content;
-    }
-
-    .marquee-track span {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: .03em;
-      padding: 0 2.2rem;
-      display: flex;
-      align-items: center;
-      gap: 2.2rem;
-    }
-
-    .marquee-track span::after {
-      content: "—";
-      color: var(--red);
-    }
-
-    @keyframes scrollLeft {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    .stats-section {
-      padding: 5rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .stat-num {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2.6rem, 5vw, 4rem);
-      line-height: 1;
-      color: var(--red);
-    }
-
-    .stat-label {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-      font-size: .78rem;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-top: .5rem;
-    }
-
-    section {
-      scroll-margin-top: 90px;
-    }
-
-    .section-pad {
-      padding: 6rem 0;
-    }
-
-    .border-b {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-title {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-      margin-bottom: 2.2rem;
-      color: var(--ink);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .about-text p {
-      font-size: 1.15rem;
-      color: var(--ink-soft);
-      font-weight: 300;
-    }
-
-    .about-text p::first-letter {
-      font-family: 'Roboto', sans-serif;
-      font-size: 3.6rem;
-      font-weight: 900;
-      float: left;
-      line-height: .8;
-      margin: .08em .14em 0 0;
-      color: var(--red);
-    }
-
-    .tl-row {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 1.6rem;
-      padding: 1.7rem 0;
-      border-top: 1px solid var(--line);
-      align-items: start;
-    }
-
-    .tl-row:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .tl-index {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-      font-size: .85rem;
-      color: var(--red);
-      padding-top: .3rem;
-    }
-
-    .tl-role {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      text-transform: uppercase;
-      margin-bottom: .15rem;
-      color: var(--ink);
-    }
-
-    .tl-org {
-      color: var(--ink-soft);
-      font-style: italic;
-      font-weight: 300;
-    }
-
-    .stamp {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-      font-size: .85rem;
-      letter-spacing: .03em;
-      border: 1.5px solid var(--ink-soft);
-      color: var(--ink);
-      padding: .55rem 1rem;
-      border-radius: 2px;
-      display: inline-flex;
-      transform: rotate(var(--r, 0deg));
-      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-      cursor: default;
-    }
-
-    .stamp:hover {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--on-accent);
-      transform: rotate(0deg) scale(1.05);
-    }
-
-    .feature-band {
-      background: linear-gradient(120deg, var(--red-deep), var(--red) 70%, #6fc3ff 130%);
-      color: var(--on-accent);
-      padding: 5rem 0;
-    }
-
-    .feature-band .eyebrow {
-      color: var(--on-accent);
-      opacity: .85;
-    }
-
-    .feature-band .eyebrow::before {
-      background: var(--on-accent);
-    }
-
-    .feature-band h3 {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: clamp(1.9rem, 4vw, 3rem);
-      text-transform: uppercase;
-      line-height: 1.05;
-      max-width: 820px;
-      color: var(--on-accent);
-    }
-
-    .card-flat {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      padding: 1.8rem;
-      height: 100%;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-
-    .card-flat:hover {
-      transform: translateY(-6px);
-      border-color: var(--ink);
-      box-shadow: 6px 6px 0 var(--red);
-    }
-
-    .card-flat h4 {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      margin-bottom: .6rem;
-      color: var(--ink);
-    }
-
-    .card-flat p {
-      color: var(--ink-soft);
-      font-size: .98rem;
-      margin-bottom: 0;
-      font-weight: 300;
-    }
-
-    .card-num {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 600;
-      font-size: .75rem;
-      color: var(--red);
-      margin-bottom: .8rem;
-      display: block;
-      letter-spacing: .06em;
-    }
-
-    .quote-section {
-      padding: 6.5rem 0;
-      text-align: center;
-    }
-
-    .quote-text {
-      font-family: 'Roboto', sans-serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-      max-width: 900px;
-      margin: 0 auto;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    .quote-text .hl {
-      background: linear-gradient(to top, var(--yellow) 38%, transparent 38%);
-      padding: 0 .1em;
-      color: var(--on-accent);
-      font-weight: 500;
-    }
-
-    .quote-mark {
-      font-family: 'Roboto', sans-serif;
-      font-size: 4rem;
-      color: var(--red);
-      font-weight: 900;
-      line-height: 0;
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    .contact-band {
-      background: var(--bg-0);
-      color: var(--ink);
-      padding: 6rem 0;
-      text-align: center;
-      border-top: 1px solid var(--line);
-    }
-
-    .contact-band .sec-title {
-      color: var(--ink);
-    }
-
-    .contact-links a {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-      font-size: 1rem;
-      color: var(--ink);
-      border-bottom: 1px solid rgba(234, 243, 252, .35);
-      padding-bottom: 2px;
-      margin: 0 .6rem;
-    }
-
-    .contact-links a:hover {
-      color: var(--yellow);
-      border-color: var(--yellow);
-    }
-
-    .big-cta {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 6vw, 4.2rem);
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      display: inline-block;
-      border-bottom: 4px solid var(--red);
-      margin-bottom: 2rem;
-      transition: color .2s ease, border-color .2s ease;
-    }
-
-    .big-cta:hover {
-      color: var(--yellow);
-      border-color: var(--yellow);
-    }
-
-    footer {
-      background: var(--bg-0);
-      color: var(--ink-soft);
-      text-align: center;
-      padding: 1.6rem;
-      font-family: 'Roboto', sans-serif;
-      font-weight: 400;
-      font-size: .78rem;
-      border-top: 1px solid rgba(234, 243, 252, .1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track {
-        animation: none;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .cycle-word::after {
-        animation: none;
-        transform: scaleX(1);
-      }
-    }
-
-    @media (max-width:767px) {
-      .tl-row {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-frame {
-        margin: 0 auto;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- NAV -->
-  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand brandmark" href="#top"><span class="dot"></span>Somesh Lal Joshi</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse"
-        style="border-color:var(--line);">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navCollapse">
-        <ul class="navbar-nav align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link"
-              href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/recent-activity/articles/"
-              target="_blank">Articles</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn-hire" href="mailto:someshh.me@gmail.com">Let's
-              Talk</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero" id="top">
-    <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-7">
-          <div class="eyebrow">Marketing Head, HONOR Nepal</div>
-          <h1 class="hero-grid-name">Somesh Lal<br><span class="line2">Joshi</span></h1>
-          <p class="cycle-wrap"><span class="cycle-word text-white" id="cycleWord">Building Brands | Driving Growth |
-              Creating Demand</span></p>
-          <p class="lede">Marketing leader in Nepal working with experience across insurance, technology, automotive and
-            agency environments. As a Marketing Professional in Nepal and Marketing Expert in Nepal, I help
-            organizations build stronger brands,
-            create meaningful customer connections and drive sustainable business growth through strategic marketing,
-            communication and consumer insights.
-          </p>
-
-          <span>Specializing in brand strategy, corporate communication, digital marketing, product marketing, media
-            planning, insurance marketing, and customer engagement.</span>
-          <div class="d-flex gap-3 mt-4">
-            <a class="btn-hire" href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/" target="_blank"
-              style="padding:.75rem 1.4rem;">View LinkedIn</a>
-            <a class="btn-hire" href="mailto:someshh.me@gmail.com"
-              style="background:transparent; color:white ! important; border:1.5px solid var(--ink); padding:.75rem 1.4rem;">Email
-              Me</a>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="photo-block">
-            <div class="photo-frame">
-              <img src="somesh.jpg" alt="Somesh Lal Joshi">
-              <div class="photo-tag mono">MBA · MKTG &amp; BRANDING</div>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Somesh Lal Joshi | Building Brands, Driving Growth, Creating Demand.</title>
+        <meta name="description"
+            content="Somesh Lal Joshi is a Marketing Leader in Nepal with experience across insurance, technology, automotive and advertising industries — specializing in brand strategy, corporate communication, digital marketing and product marketing.">
+        <meta name="keywords"
+            content="Somesh Lal Joshi, Marketing Leader Nepal, Marketing Head Nepal, Brand Strategist Nepal, Marketing Consultant Nepal, Corporate Communication Nepal, Digital Marketing Nepal, Insurance Marketing Nepal">
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --bg-0: #050b18;
+                --bg-1: #0c1a33;
+                --bg-2: #15294d;
+                --bg-3: #1f3c68;
+                --bg-4: #2e5488;
+                --panel: #0f2040;
+                --panel-dim: #0a1730;
+
+                --paper: #0c1a33;
+                --paper-dim: #0f2040;
+                --ink: #EAF3FC;
+                /* primary light text on dark */
+                --ink-soft: #9FB9DC;
+                --on-accent: #04101f;
+
+                --red: #4FA3F7;
+                /* accent (formerly red) — now a bright blue */
+                --red-deep: #2E7BD6;
+                --yellow: #FFC629;
+                --line: rgba(234, 243, 252, .14);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                color: var(--ink);
+                font-family: 'Roboto', Arial, sans-serif;
+                font-weight: 400;
+                font-size: 1.08rem;
+                line-height: 1.65;
+                overflow-x: hidden;
+                background:
+                    radial-gradient(circle at 12% 15%, rgba(255, 255, 255, .07), transparent 42%),
+                    radial-gradient(circle at 88% 8%, rgba(120, 175, 255, .22), transparent 46%),
+                    radial-gradient(circle at 60% 92%, rgba(60, 110, 200, .30), transparent 55%),
+                    linear-gradient(150deg, var(--bg-0) 0%, var(--bg-1) 30%, var(--bg-2) 55%, var(--bg-3) 78%, var(--bg-4) 100%);
+                background-attachment: fixed;
+                background-size: cover;
+            }
+
+            ::selection {
+                background: var(--yellow);
+                color: var(--on-accent);
+            }
+
+            .mono {
+                font-family: 'Roboto', Arial, sans-serif;
+                font-weight: 500;
+                letter-spacing: .1em;
+            }
+
+            .display {
+                font-family: 'Roboto', Arial, sans-serif;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: -.01em;
+            }
+
+            .eyebrow {
+                font-family: 'Roboto', Arial, sans-serif;
+                font-weight: 600;
+                font-size: .75rem;
+                letter-spacing: .18em;
+                text-transform: uppercase;
+                color: var(--red);
+                display: flex;
+                align-items: center;
+                gap: .6rem;
+                margin-bottom: 1.1rem;
+            }
+
+            .eyebrow::before {
+                content: "";
+                width: 22px;
+                height: 2px;
+                background: var(--red);
+                display: inline-block;
+            }
+
+            a {
+                color: var(--ink);
+            }
+
+            a:hover {
+                color: var(--red);
+            }
+
+            /* ---------- NAV ---------- */
+            .navbar {
+                background: rgba(5, 11, 24, .78);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--line);
+                padding: 1rem 0;
+                transition: padding .25s ease;
+            }
+
+            .navbar.shrink {
+                padding: .55rem 0;
+            }
+
+            .brandmark {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: 1.15rem;
+                letter-spacing: .02em;
+                color: var(--ink) !important;
+                display: flex;
+                align-items: center;
+                gap: .55rem;
+            }
+
+            .brandmark .dot {
+                width: 10px;
+                height: 10px;
+                background: var(--red);
+                border-radius: 50%;
+                display: inline-block;
+                box-shadow: 0 0 10px var(--red);
+            }
+
+            .navbar-nav .nav-link {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 500;
+                font-size: .82rem;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+                color: var(--ink-soft) !important;
+                padding: .4rem 1rem !important;
+                position: relative;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: var(--ink) !important;
+            }
+
+            .navbar-nav .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 1rem;
+                right: 1rem;
+                bottom: .1rem;
+                height: 2px;
+                background: var(--red);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform .25s ease;
+            }
+
+            .navbar-nav .nav-link:hover::after {
+                transform: scaleX(1);
+            }
+
+            .btn-hire {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 700;
+                font-size: .78rem;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+                background: var(--red);
+                color: var(--on-accent) !important;
+                padding: .55rem 1.1rem;
+                border-radius: 2px;
+                transition: background .2s ease, transform .2s ease;
+            }
+
+            .btn-hire:hover {
+                background: var(--yellow);
+                transform: translateY(-2px);
+            }
+
+            .hero {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                padding-top: 6rem;
+                padding-bottom: 3rem;
+                position: relative;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .hero-grid-name {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(3.2rem, 9vw, 7.2rem);
+                line-height: .88;
+                letter-spacing: -.01em;
+                text-transform: uppercase;
+                margin-bottom: 1.4rem;
+                color: var(--ink);
+            }
+
+            .hero-grid-name .line2 {
+                color: transparent;
+                -webkit-text-stroke: 2px var(--ink);
+            }
+
+            .cycle-wrap {
+                font-family: 'Roboto', sans-serif;
+                font-style: italic;
+                font-weight: 300;
+                font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+                color: var(--ink-soft);
+                min-height: 2.4em;
+                margin-bottom: 1.6rem;
+            }
+
+            .cycle-word {
+                color: var(--on-accent);
+                font-weight: 700;
+                position: relative;
+                display: inline-block;
+            }
+
+            .cycle-word::after {
+                content: "";
+                position: absolute;
+                left: -2px;
+                right: -2px;
+                bottom: 2px;
+                height: .5em;
+                background: var(--yellow);
+                z-index: -1;
+                transform: scaleX(0);
+                transform-origin: left;
+                animation: markerSweep .5s ease forwards .15s;
+            }
+
+            @keyframes markerSweep {
+                to {
+                    transform: scaleX(1);
+                }
+            }
+
+            .hero p.lede {
+                max-width: 620px;
+                font-size: 1.2rem;
+                color: var(white);
+                font-weight: 300;
+            }
+
+            .photo-block {
+                position: relative;
+            }
+
+            .photo-frame {
+                position: relative;
+                border: none;
+                padding: 0;
+                background: transparent;
+                max-width: 440px;
+                margin-left: auto;
+                overflow: hidden;
+                border-radius: 18px;
+                box-shadow: 0 26px 60px rgba(2, 8, 18, 0.42);
+            }
+
+            .photo-frame img {
+                width: 100%;
+                display: block;
+                filter: grayscale(10%) contrast(1.08) brightness(1.02) saturate(1.08);
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                object-position: center top;
+                transform: scale(1.02);
+            }
+
+            .photo-frame::before {
+                content: "";
+                position: absolute;
+                inset: auto 18px 18px 18px;
+                height: 120px;
+                background: linear-gradient(180deg, rgba(5, 11, 24, 0), rgba(5, 11, 24, 0.68));
+                border-radius: 0 0 18px 18px;
+                z-index: 0;
+                pointer-events: none;
+            }   
+
+            .photo-tag {
+                position: absolute;
+                bottom: 18px;
+                left: 18px;
+                z-index: 1;
+                background: rgba(79, 163, 247, 0.9);
+                color: var(--on-accent);
+                font-family: 'Roboto', sans-serif;
+                font-weight: 600;
+                font-size: .72rem;
+                letter-spacing: .06em;
+                padding: .55rem .85rem;
+                border-radius: 999px;
+                backdrop-filter: blur(4px);
+            }
+
+            /* ---------- MARQUEE ---------- */
+            .marquee-section {
+                background: var(--bg-1);
+                color: var(--ink);
+                padding: 1.1rem 0;
+                overflow: hidden;
+                border-bottom: 1px solid var(--line);
+                border-top: 1px solid var(--line);
+            }
+
+            .marquee-track {
+                display: flex;
+                white-space: nowrap;
+                animation: scrollLeft 26s linear infinite;
+                width: max-content;
+            }
+
+            .marquee-track span {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 700;
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: .03em;
+                padding: 0 2.2rem;
+                display: flex;
+                align-items: center;
+                gap: 2.2rem;
+            }
+
+            .marquee-track span::after {
+                content: "—";
+                color: var(--red);
+            }
+
+            @keyframes scrollLeft {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            .stats-section {
+                padding: 5rem 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .stat-num {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(2.6rem, 5vw, 4rem);
+                line-height: 1;
+                color: var(--red);
+            }
+
+            .stat-label {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 500;
+                font-size: .78rem;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+                color: var(--ink-soft);
+                margin-top: .5rem;
+            }
+
+            section {
+                scroll-margin-top: 90px;
+            }
+
+            .section-pad {
+                padding: 6rem 0;
+            }
+
+            .border-b {
+                border-bottom: 1px solid var(--line);
+            }
+
+            .sec-title {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(2.1rem, 4vw, 3.2rem);
+                text-transform: uppercase;
+                letter-spacing: -.01em;
+                margin-bottom: 2.2rem;
+                color: var(--ink);
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(26px);
+                transition: opacity .7s ease, transform .7s ease;
+            }
+
+            .reveal.in {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .about-text p {
+                font-size: 1.15rem;
+                color: var(--ink-soft);
+                font-weight: 300;
+            }
+
+            .about-text p::first-letter {
+                font-family: 'Roboto', sans-serif;
+                font-size: 3.6rem;
+                font-weight: 900;
+                float: left;
+                line-height: .8;
+                margin: .08em .14em 0 0;
+                color: var(--red);
+            }
+
+            .tl-row {
+                display: grid;
+                grid-template-columns: 110px 1fr;
+                gap: 1.6rem;
+                padding: 1.7rem 0;
+                border-top: 1px solid var(--line);
+                align-items: start;
+            }
+
+            .tl-row:last-child {
+                border-bottom: 1px solid var(--line);
+            }
+
+            .tl-index {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 500;
+                font-size: .85rem;
+                color: var(--red);
+                padding-top: .3rem;
+            }
+
+            .tl-role {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 700;
+                font-size: 1.35rem;
+                text-transform: uppercase;
+                margin-bottom: .15rem;
+                color: var(--ink);
+            }
+
+            .tl-org {
+                color: var(--ink-soft);
+                font-style: italic;
+                font-weight: 300;
+            }
+
+            .stamp {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 500;
+                font-size: .85rem;
+                letter-spacing: .03em;
+                border: 1.5px solid var(--ink-soft);
+                color: var(--ink);
+                padding: .55rem 1rem;
+                border-radius: 2px;
+                display: inline-flex;
+                transform: rotate(var(--r, 0deg));
+                transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+                cursor: default;
+            }
+
+            .stamp:hover {
+                background: var(--red);
+                border-color: var(--red);
+                color: var(--on-accent);
+                transform: rotate(0deg) scale(1.05);
+            }
+
+            .feature-band {
+                background: linear-gradient(120deg, var(--red-deep), var(--red) 70%, #6fc3ff 130%);
+                color: var(--on-accent);
+                padding: 5rem 0;
+            }
+
+            .feature-band .eyebrow {
+                color: var(--on-accent);
+                opacity: .85;
+            }
+
+            .feature-band .eyebrow::before {
+                background: var(--on-accent);
+            }
+
+            .feature-band h3 {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(1.9rem, 4vw, 3rem);
+                text-transform: uppercase;
+                line-height: 1.05;
+                max-width: 820px;
+                color: var(--on-accent);
+            }
+
+            .card-flat {
+                border: 1px solid var(--line);
+                background: var(--panel);
+                padding: 1.8rem;
+                height: 100%;
+                transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+            }
+
+            .card-flat:hover {
+                transform: translateY(-6px);
+                border-color: var(--ink);
+                box-shadow: 6px 6px 0 var(--red);
+            }
+
+            .card-flat h4 {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 700;
+                font-size: 1.15rem;
+                text-transform: uppercase;
+                margin-bottom: .6rem;
+                color: var(--ink);
+            }
+
+            .card-flat p {
+                color: var(--ink-soft);
+                font-size: .98rem;
+                margin-bottom: 0;
+                font-weight: 300;
+            }
+
+            .card-num {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 600;
+                font-size: .75rem;
+                color: var(--red);
+                margin-bottom: .8rem;
+                display: block;
+                letter-spacing: .06em;
+            }
+
+            .quote-section {
+                padding: 6.5rem 0;
+                text-align: center;
+            }
+
+            .quote-text {
+                font-family: 'Roboto', sans-serif;
+                font-style: italic;
+                font-weight: 300;
+                font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+                max-width: 900px;
+                margin: 0 auto;
+                line-height: 1.4;
+                color: var(--ink);
+            }
+
+            .quote-text .hl {
+                background: linear-gradient(to top, var(--yellow) 38%, transparent 38%);
+                padding: 0 .1em;
+                color: var(--on-accent);
+                font-weight: 500;
+            }
+
+            .quote-mark {
+                font-family: 'Roboto', sans-serif;
+                font-size: 4rem;
+                color: var(--red);
+                font-weight: 900;
+                line-height: 0;
+                display: block;
+                margin-bottom: 1rem;
+            }
+
+            .contact-band {
+                background: var(--bg-0);
+                color: var(--ink);
+                padding: 6rem 0;
+                text-align: center;
+                border-top: 1px solid var(--line);
+            }
+
+            .contact-band .sec-title {
+                color: var(--ink);
+            }
+
+            .contact-links a {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 500;
+                font-size: 1rem;
+                color: var(--ink);
+                border-bottom: 1px solid rgba(234, 243, 252, .35);
+                padding-bottom: 2px;
+                margin: 0 .6rem;
+            }
+
+            .contact-links a:hover {
+                color: var(--yellow);
+                border-color: var(--yellow);
+            }
+
+            .big-cta {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(2rem, 6vw, 4.2rem);
+                text-transform: uppercase;
+                color: var(--ink);
+                text-decoration: none;
+                display: inline-block;
+                border-bottom: 4px solid var(--red);
+                margin-bottom: 2rem;
+                transition: color .2s ease, border-color .2s ease;
+            }
+
+            .big-cta:hover {
+                color: var(--yellow);
+                border-color: var(--yellow);
+            }
+
+            footer {
+                background: var(--bg-0);
+                color: var(--ink-soft);
+                text-align: center;
+                padding: 1.6rem;
+                font-family: 'Roboto', sans-serif;
+                font-weight: 400;
+                font-size: .78rem;
+                border-top: 1px solid rgba(234, 243, 252, .1);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .marquee-track {
+                    animation: none;
+                }
+
+                .reveal {
+                    opacity: 1;
+                    transform: none;
+                    transition: none;
+                }
+
+                .cycle-word::after {
+                    animation: none;
+                    transform: scaleX(1);
+                }
+            }
+
+            @media (max-width:767px) {
+                .tl-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .photo-frame {
+                    margin: 0 auto;
+                }
+            }
+
+            .expertise-btn {
+                cursor: pointer;
+                border: 1.5px solid var(--ink-soft);
+                font-family: 'Roboto', sans-serif;
+                background: transparent;
+                color: var(--ink);
+                transition: background .2s ease, color .15s ease, transform .15s ease, border-color .15s ease;
+            }
+
+            .expertise-btn:hover {
+                background: rgba(79,163,247,0.08);
+                border-color: rgba(79,163,247,0.18);
+            }
+
+            .expertise-btn.active {
+                background: var(--red);
+                border-color: var(--red);
+                color: var(--on-accent);
+                transform: rotate(0deg) scale(1.05);
+            }
+
+            /* Detail panel is hidden initially */
+            .expertise-detail {
+                display: none;
+                position: relative;
+                margin-top: 2rem;
+                padding: 2.5rem 3.5rem 2.5rem 2rem;
+
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-left: 4px solid var(--red);
+
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            /* When JavaScript opens it */
+            .expertise-detail.show {
+                display: block;
+                animation: expertiseOpen .35s ease forwards;
+            }
+
+            @keyframes expertiseOpen {
+                from {
+                    opacity: 0;
+                    transform: translateY(-12px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .detail-number {
+                font-family: 'Roboto', sans-serif;
+                font-size: .8rem;
+                font-weight: 600;
+                letter-spacing: .12em;
+                color: var(--red);
+                margin-bottom: .8rem;
+            }
+
+            .expertise-detail .eyebrow {
+                margin-bottom: .8rem;
+            }
+
+            .expertise-detail h3 {
+                font-family: 'Roboto', sans-serif;
+                font-weight: 900;
+                font-size: clamp(1.5rem, 3vw, 2.3rem);
+                text-transform: uppercase;
+                color: var(--ink);
+                margin-bottom: 1rem;
+            }
+
+            .expertise-detail p {
+                max-width: 850px;
+                color: var(--ink-soft);
+                font-size: 1.08rem;
+                font-weight: 300;
+                line-height: 1.75;
+                margin: 0;
+            }
+
+            .detail-close {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+
+                width: 38px;
+                height: 38px;
+
+                border: 1px solid var(--line);
+                background: transparent;
+                color: var(--ink);
+
+                font-size: 1.7rem;
+                line-height: 1;
+
+                cursor: pointer;
+
+                transition:
+                    background .2s ease,
+                    color .2s ease,
+                    border-color .2s ease,
+                    transform .2s ease;
+            }
+
+            .detail-close:hover {
+                background: var(--red);
+                border-color: var(--red);
+                color: var(--on-accent);
+                transform: rotate(90deg);
+            }
+
+            @media (max-width: 767px) {
+
+                .expertise-detail {
+                    padding: 2rem 3rem 2rem 1.3rem;
+                }
+
+                .detail-close {
+                    width: 34px;
+                    height: 34px;
+                    font-size: 1.5rem;
+                }
+
+                .expertise-detail p {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand brandmark" href="#top">SLJ<span class="dot"></span>Marketing Leader | Branding Strategist</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse"
+                    style="border-color:var(--line);">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navCollapse">
+                    <ul class="navbar-nav align-items-lg-center gap-lg-1">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/recent-activity/articles/"
+                                target="_blank">Articles</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn-hire"
+                                href="mailto:someshh.me@gmail.com">Let's
+                                Talk</a></li>
+                    </ul>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+        </nav>
 
-  <!-- MARQUEE -->
-  <div class="marquee-section">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>Honor</span><span>Sun Nepal Life Insurance</span><span>Sipradi</span><span>Kritya Hub</span>
-      <span>Honor</span><span>Sun Nepal Life Insurance</span><span>Sipradi</span><span>Kritya Hub</span>
-    </div>
-  </div>
+        <header class="hero" id="top">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-lg-7">
+                        <div class="eyebrow">Marketing Head, HONOR Nepal</div>
+                        <h1 class="hero-grid-name">Somesh Lal<br><span class="line2">Joshi</span></h1>
+                        <p class="cycle-wrap"><span class="cycle-word text-white" id="cycleWord">Building Brands | Driving
+                                Growth |
+                                Creating Demand</span></p>
+                        <p class="lede">Marketing leader in Nepal working with experience across insurance, technology,
+                            automotive and
+                            agency environments. As a Marketing Professional in Nepal and Marketing Expert in Nepal, I help
+                            organizations build stronger brands,
+                            create meaningful customer connections and drive sustainable business growth through strategic
+                            marketing,
+                            communication and consumer insights.
+                        </p>
 
-  <!-- STATS -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="row text-center g-4">
-        <div class="col-6 col-md-3">
-          <div class="stat-num" data-count="4">0</div>
-          <div class="stat-label">Industries</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-num display" style="font-size:clamp(2.6rem,5vw,4rem);">MBA</div>
-          <div class="stat-label">Marketing &amp; Branding</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-num" data-count="50">0</div>
-          <div class="stat-label">Campaigns Led</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-num display" style="font-size:clamp(2.6rem,5vw,4rem);">1st</div>
-          <div class="stat-label">Emergency Medical Rider, Nepal</div>
-        </div>
-      </div>
-    </div>
-  </section>
+                        <span>Specializing in brand strategy, corporate communication, digital marketing, product marketing,
+                            media
+                            planning, insurance marketing, and customer engagement.</span>
+                        <div class="d-flex gap-3 mt-4">
+                            <a class="btn-hire rounded" href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/"
+                                target="_blank" style="padding:.75rem 1.4rem;">View LinkedIn</a>
+                            <a class="btn-hire rounded" href="mailto:someshh.me@gmail.com"
+                                style="background:transparent; color:white ! important; border:1.5px solid var(--ink); padding:.75rem 1.4rem;">Email
+                                Me</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="photo-block">
+                            <div class="photo-frame">
+                                <img src="somesh.jpg" alt="Somesh Lal Joshi">
+                                <div class="photo-tag mono">MBA · MKTG &amp; BRANDING</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-  <!-- ABOUT -->
-  <section id="about" class="section-pad border-b">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4">
-          <div class="eyebrow">Executive Profile</div>
-          <h2 class="sec-title">About<br>the Work</h2>
-        </div>
-        <div class="col-lg-7 offset-lg-1 about-text reveal">
-          <p>I am an MBA graduate specializing in marketing and branding, with professional experience across life
-            insurance, technology, automotive and advertising sectors.
-            Thoroughout my career, I have led brand-building initiatives, product launches, corporate communication
-            programs, customer engagement campaigns and integrated marketing strategies. As a Marketing Leader in Nepal,
-            Marketing Professional in Nepal and Marketing Expert in Nepal.</p>
-          <p>My approach combines consumer insight, strategic thinking and storytelling to create marketing that
-            delivers measurable business impact and sustainable brand growth.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- JOURNEY -->
-  <section id="journey" class="section-pad border-b">
-    <div class="container">
-      <div class="eyebrow">Career Timeline</div>
-      <h2 class="sec-title reveal">Professional<br>Journey</h2>
-
-      <div class="tl-row reveal">
-        <div class="tl-index mono">01</div>
-        <div>
-          <div class="tl-role">Marketing Head</div>
-          <div class="tl-org">Celltron Nepal — HONOR Smartphones</div>
-        </div>
-      </div>
-      <div class="tl-row reveal">
-        <div class="tl-index mono">02</div>
-        <div>
-          <div class="tl-role">Head — Brand &amp; Communication</div>
-          <div class="tl-org">Sun Nepal Life Insurance Co. Ltd.</div>
-        </div>
-      </div>
-      <div class="tl-row reveal">
-        <div class="tl-index mono">03</div>
-        <div>
-          <div class="tl-role">Assistant Manager — Marketing</div>
-          <div class="tl-org">Sipradi Trading Pvt. Ltd.</div>
-        </div>
-      </div>
-      <div class="tl-row reveal">
-        <div class="tl-index mono">04</div>
-        <div>
-          <div class="tl-role">Brand Planner &amp; Client Relation Officer</div>
-          <div class="tl-org">Kritya Hub Pvt. Ltd.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERTISE -->
-  <section class="section-pad border-b">
-    <div class="container">
-      <div class="eyebrow">Toolkit</div>
-      <h2 class="sec-title reveal">Expertise</h2>
-      <div class="d-flex flex-wrap gap-3 reveal">
-        <span class="stamp" style="--r:-2deg;">Brand Strategy</span>
-        <span class="stamp" style="--r:1deg;">Marketing Leadership</span>
-        <span class="stamp" style="--r:-1deg;">Corporate Communication</span>
-        <span class="stamp" style="--r:2deg;">Insurance Marketing</span>
-        <span class="stamp" style="--r:-2deg;">Digital Marketing</span>
-        <span class="stamp" style="--r:1deg;">Product Marketing</span>
-        <span class="stamp" style="--r:-1deg;">Media Planning</span>
-        <span class="stamp" style="--r:2deg;">Consumer Insights</span>
-        <span class="stamp" style="--r:-2deg;">Content Strategy</span>
-        <span class="stamp" style="--r:1deg;">Public Relations</span>
-        <span class="stamp" style="--r:-1deg;">Event Management</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED ACHIEVEMENT -->
-  <section class="feature-band">
-    <div class="container reveal">
-      <div class="eyebrow">Featured Achievement</div>
-      <h3>Launching Sun Medicare — Nepal's first emergency medical rider from a life insurance company.</h3>
-      <p class="mt-3" style="max-width:700px; opacity:.92;">Contributed to the launch and market introduction of Sun
-        Medicare Nepal's first emergency medical rider offered by a life insurance company.</p>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section-pad border-b">
-    <div class="container">
-      <div class="eyebrow">Case Files</div>
-      <h2 class="sec-title reveal">Selected Projects</h2>
-      <div class="row g-4">
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">CASE / 01</span>
-            <h4>Sun Medicare Launch</h4>
-            <p>Industry-first emergency medical rider launch and communication strategy.</p>
-          </div>
-        </div>
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">CASE / 02</span>
-            <h4>Foreign Employment Awareness</h4>
-            <p>Large-scale awareness initiative focused on preparedness and financial protection.</p>
-          </div>
-        </div>
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">CASE / 03</span>
-            <h4>HONOR Smartphone Marketing</h4>
-            <p>Brand campaigns, retail activations and product launches across Nepal.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-pad border-b">
-    <div class="container">
-      <div class="eyebrow">Writing</div>
-      <h2 class="sec-title reveal">Thought Leadership</h2>
-      <div class="row g-4">
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">ARTICLE</span>
-            <h4>Materialism &amp; Compulsive Buying Behavior</h4>
-            <p>An exploration of consumer psychology and purchasing decisions.</p>
-          </div>
+        <div class="marquee-section">
+            <div class="marquee-track" id="marqueeTrack">
+                <span>Honor</span><span>Sun Nepal Life Insurance</span><span>Sipradi</span><span>Kritya Hub</span>
+                <span>Honor</span><span>Sun Nepal Life Insurance</span><span>Sipradi</span><span>Kritya Hub</span>
+            </div>
         </div>
 
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">ARTICLE</span>
-            <h4>Insurance Beyond Protection</h4>
-            <p>Life insurance as a tool for wealth creation and financial planning.</p>
-          </div>
-        </div>
+        <section class="stats-section">
+            <div class="container">
+                <div class="row text-center g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-num" data-count="4">0</div>
+                        <div class="stat-label">Industries</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-num display" style="font-size:clamp(2.6rem,5vw,4rem);">MBA</div>
+                        <div class="stat-label">Marketing &amp; Branding</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-num" data-count="50">0</div>
+                        <div class="stat-label">Campaigns Led</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-num display" style="font-size:clamp(2.6rem,5vw,4rem);">1st</div>
+                        <div class="stat-label">Emergency Medical Rider, Nepal</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="col-md-4 reveal">
-          <div class="card-flat">
-            <span class="card-num mono">ARTICLE</span>
-            <h4>Marketing Lessons from Football Rivalries</h4>
-            <p>Understanding loyalty, identity and emotional engagement.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <section id="about" class="section-pad border-b">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="eyebrow">Executive Profile</div>
+                        <h2 class="sec-title">About<br>the Work</h2>
+                    </div>
+                    <div class="col-lg-7 offset-lg-1 about-text reveal">
+                        <p>I am an MBA graduate specializing in marketing and branding, with professional experience across
+                            life
+                            insurance, technology, automotive and advertising sectors.
+                            Thoroughout my career, I have led brand-building initiatives, product launches, corporate
+                            communication
+                            programs, customer engagement campaigns and integrated marketing strategies. As a Marketing
+                            Leader in Nepal,
+                            Marketing Professional in Nepal and Marketing Expert in Nepal.</p>
+                        <p>My approach combines consumer insight, strategic thinking and storytelling to create marketing
+                            that
+                            delivers measurable business impact and sustainable brand growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <!-- QUOTE -->
-  <section class="quote-section">
-    <div class="container reveal">
-      <span class="quote-mark">"</span>
-      <p class="quote-text">Brands earn growth not by convincing more people, but by being
-        considered by more people.</p>
-    </div>
-  </section>
+        <section id="journey" class="section-pad border-b">
+            <div class="container">
+                <div class="eyebrow">Career Timeline</div>
+                <h2 class="sec-title reveal">Professional<br>Journey</h2>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact-band">
-    <div class="container">
-      <div class="eyebrow justify-content-center" style="color:var(--yellow);">
-        <span style="display:none;"></span>Let's Build Something Meaningful
-      </div>
-      <a class="big-cta" href="mailto:someshh.me@gmail.com">Say Hello →</a>
-      <div class="contact-links mt-2">
-        <a href="mailto:someshh.me@gmail.com">someshh.me@gmail.com</a>
-        <span style="color:var(--ink-soft);">/</span>
-        <a href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/" target="_blank">LinkedIn Profile</a>
-      </div>
-    </div>
-  </section>
+                <div class="tl-row reveal">
+                    <div class="tl-index mono">01</div>
+                    <div>
+                        <div class="tl-role">Marketing Head</div>
+                        <div class="tl-org">Celltron Nepal — HONOR Smartphones</div>
+                    </div>
+                </div>
+                <div class="tl-row reveal">
+                    <div class="tl-index mono">02</div>
+                    <div>
+                        <div class="tl-role">Head — Brand &amp; Communication</div>
+                        <div class="tl-org">Sun Nepal Life Insurance Co. Ltd.</div>
+                    </div>
+                </div>
+                <div class="tl-row reveal">
+                    <div class="tl-index mono">03</div>
+                    <div>
+                        <div class="tl-role">Assistant Manager — Marketing</div>
+                        <div class="tl-org">Sipradi Trading Pvt. Ltd.</div>
+                    </div>
+                </div>
+                <div class="tl-row reveal">
+                    <div class="tl-index mono">04</div>
+                    <div>
+                        <div class="tl-role">Brand Planner &amp; Client Relation Officer</div>
+                        <div class="tl-org">Kritya Hub Pvt. Ltd.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <footer>© 2026 Somesh Lal Joshi. All rights reserved.</footer>
+        <section class="section-pad border-b">
+            <div class="container">
+                <div class="eyebrow">Toolkit</div>
+                <h2 class="sec-title reveal">Expertise</h2>
+                <div class="d-flex flex-wrap gap-3 reveal">
+                    <button class="stamp expertise-btn" data-index="0" style="--r:-2deg;">Brand Strategy</button>
+                    <button class="stamp expertise-btn" data-index="1" style="--r:1deg;">Marketing Leadership</button>
+                    <button class="stamp expertise-btn" data-index="2" style="--r:-1deg;">Corporate Communication</button>
+                    <button class="stamp expertise-btn" data-index="3" style="--r:2deg;">Insurance Marketing</button>
+                    <button class="stamp expertise-btn" data-index="4" style="--r:-2deg;">Digital Marketing</button>
+                    <button class="stamp expertise-btn" data-index="5" style="--r:1deg;">Product Marketing</button>
+                    <button class="stamp expertise-btn" data-index="6" style="--r:-1deg;">Media Planning</button>
+                    <button class="stamp expertise-btn" data-index="7" style="--r:2deg;">Consumer Insights</button>
+                    <button class="stamp expertise-btn" data-index="8" style="--r:-2deg;">Content Strategy</button>
+                    <button class="stamp expertise-btn" data-index="9" style="--r:1deg;">Public Relations</button>
+                    <button class="stamp expertise-btn" data-index="10" style="--r:-1deg;">Event Management</button>
+                </div>
+                <div class="expertise-detail" id="expertiseDetail">
+                    <button class="detail-close" id="detailClose" aria-label="Close">x</button>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Nav shrink on scroll
-    const nav = document.getElementById('mainNav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('shrink', window.scrollY > 40);
-    });
+                    <div class="detail-number" id="detailNumber">01</div>
 
-    // Hero word-cycle with marker-highlight re-trigger
-    const words = ['Building Brands', 'Driving Growth', 'Creating Demand'];
-    const cycleEl = document.getElementById('cycleWord');
-    let wi = 0;
-    function cycleNext() {
-      wi = (wi + 1) % words.length;
-      cycleEl.style.animation = 'none';
-      cycleEl.offsetHeight; // reflow to restart animation
-      cycleEl.textContent = words[wi];
-      cycleEl.style.animation = null;
-      const after = cycleEl.style;
-    }
-    setInterval(() => {
-      cycleEl.classList.remove('cycle-word');
-      void cycleEl.offsetWidth;
-      cycleEl.classList.add('cycle-word');
-      wi = (wi + 1) % words.length;
-      cycleEl.textContent = words[wi];
-    }, 2400);
+                    <div class="eyebrow" id="detailEyebrow">Expertise</div>
 
-    // Count-up stats on scroll into view
-    const counters = document.querySelectorAll('[data-count]');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.count, 10);
-          const duration = 1200;
-          const start = performance.now();
-          function tick(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.round(eased * target) + (target === 50 ? '+' : '');
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-          counterObserver.unobserve(el);
-        }
-      });
-    }, { threshold: .5 });
-    counters.forEach(el => counterObserver.observe(el));
+                    <h3 id="detailTitle">Brand Strategy</h3>
 
-    // Scroll reveal
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .15 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  </script>
-</body>
+                    <p id="detailDescription"></p>
+                </div>
+            </div>
+        </section>
 
-</html>
+        <section class="feature-band">
+            <div class="container reveal">
+                <div class="eyebrow">Featured Achievement</div>
+                <h3>Launching Sun Medicare — Nepal's first emergency medical rider</h3>
+                <p class="mt-3" style="max-width:700px; opacity:.92;">Contributed to the launch and market introduction of
+                    Sun
+                    Medicare Nepal's first emergency medical rider offered by a life insurance company.</p>
+            </div>
+        </section>
+
+        <section id="projects" class="section-pad border-b">
+            <div class="container">
+                <div class="eyebrow">Case Files</div>
+                <h2 class="sec-title reveal">Selected Projects</h2>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">CASE / 01</span>
+                            <h4>Sun Medicare Launch</h4>
+                            <p>Industry-first emergency medical rider launch and communication strategy.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">CASE / 02</span>
+                            <h4>Foreign Employment Awareness</h4>
+                            <p>Large-scale awareness initiative focused on preparedness and financial protection.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">CASE / 03</span>
+                            <h4>HONOR Smartphone Marketing</h4>
+                            <p>Brand campaigns, retail activations and product launches across Nepal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad border-b">
+            <div class="container">
+                <div class="eyebrow">Writing</div>
+                <h2 class="sec-title reveal">Thought Leadership</h2>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">ARTICLE</span>
+                            <h4>Materialism &amp; Compulsive Buying Behavior</h4>
+                            <p>An exploration of consumer psychology and purchasing decisions.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">ARTICLE</span>
+                            <h4>Insurance Beyond Protection</h4>
+                            <p>Life insurance as a tool for wealth creation and financial planning.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 reveal">
+                        <div class="card-flat">
+                            <span class="card-num mono">ARTICLE</span>
+                            <h4>Marketing Lessons from Football Rivalries</h4>
+                            <p>Understanding loyalty, identity and emotional engagement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="container reveal">
+                <span class="quote-mark">"</span>
+                <p class="quote-text">Brands earn growth not by convincing more people, but by being
+                    considered by more people.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-band">
+            <div class="container">
+                <div class="eyebrow justify-content-center" style="color:var(--yellow);">
+                    <span style="display:none;"></span>Let's Build Something Meaningful
+                </div>
+                <a class="big-cta" href="mailto:someshh.me@gmail.com">Say Hello →</a>
+                <div class="contact-links mt-2">
+                    <a href="mailto:someshh.me@gmail.com">someshh.me@gmail.com</a>
+                    <span style="color:var(--ink-soft);">/</span>
+                    <a href="https://www.linkedin.com/in/somesh-lal-joshi-72a43b16a/" target="_blank">LinkedIn Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>© 2026 Somesh Lal Joshi. All rights reserved.</footer>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const nav = document.getElementById('mainNav');
+            window.addEventListener('scroll', () => {
+                nav.classList.toggle('shrink', window.scrollY > 40);
+            });
+
+            const words = ['Building Brands', 'Driving Growth', 'Creating Demand'];
+            const cycleEl = document.getElementById('cycleWord');
+            let wi = 0;
+            function cycleNext() {
+                wi = (wi + 1) % words.length;
+                cycleEl.style.animation = 'none';
+                cycleEl.offsetHeight; // reflow to restart animation
+                cycleEl.textContent = words[wi];
+                cycleEl.style.animation = null;
+                const after = cycleEl.style;
+            }
+            setInterval(() => {
+                cycleEl.classList.remove('cycle-word');
+                void cycleEl.offsetWidth;
+                cycleEl.classList.add('cycle-word');
+                wi = (wi + 1) % words.length;
+                cycleEl.textContent = words[wi];
+            }, 2400);
+
+            const counters = document.querySelectorAll('[data-count]');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.count, 10);
+                        const duration = 1200;
+                        const start = performance.now();
+                        function tick(now) {
+                            const progress = Math.min((now - start) / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.round(eased * target) + (target === 50 ? '+' : '');
+                            if (progress < 1) requestAnimationFrame(tick);
+                        }
+                        requestAnimationFrame(tick);
+                        counterObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: .5 });
+            counters.forEach(el => counterObserver.observe(el));
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: .15 });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const expertiseData = [
+                {
+                    title: "Brand Strategy",
+                    description:
+                        "Building clear, differentiated brand identities and strategies that strengthen market positioning, relevance, and long-term brand value."
+                },
+                {
+                    title: "Marketing Leadership",
+                    description:
+                        "Driving marketing vision, strategy, and execution while aligning teams, budgets, and initiatives with broader business goals."
+                },
+                {
+                    title: "Corporate Communication",
+                    description:
+                        "Developing clear and consistent communication strategies that strengthen corporate reputation, stakeholder relationships, and organizational credibility."
+                },
+                {
+                    title: "Insurance Marketing",
+                    description:
+                        "Creating targeted marketing strategies for insurance products that simplify complex offerings, build trust, and connect with customers at every stage of their journey."
+                },
+                {
+                    title: "Digital Marketing",
+                    description:
+                        "Using digital channels, data, and creative content to increase brand visibility, engagement, customer acquisition, and measurable business growth."
+                },
+                {
+                    title: "Product Marketing",
+                    description:
+                        "Positioning products effectively by understanding customer needs, defining compelling value propositions, and translating product benefits into market-ready campaigns."
+                },
+                {
+                    title: "Media Planning",
+                    description:
+                        "Strategically selecting and optimizing media channels to reach the right audiences with the right message, at the right time, while maximizing marketing impact."
+                },
+                {
+                    title: "Consumer Insights",
+                    description:
+                        "Turning customer behavior, preferences, and market intelligence into actionable insights that inform smarter marketing and business decisions."
+                },
+                {
+                    title: "Content Strategy",
+                    description:
+                        "Developing purposeful content frameworks that communicate brand stories, engage audiences, build authority, and support business objectives."
+                },
+                {
+                    title: "Public Relations",
+                    description:
+                        "Managing reputation and building meaningful relationships with media, stakeholders, and the public through strategic communication and storytelling."
+                },
+                {
+                    title: "Event Management",
+                    description:
+                        "Planning and delivering impactful events and experiences that strengthen brand engagement, create meaningful connections, and achieve defined communication objectives."
+                }
+            ];
+
+            const expertiseButtons = document.querySelectorAll(".expertise-btn");
+            const expertiseDetail = document.getElementById("expertiseDetail");
+            const detailNumber = document.getElementById("detailNumber");
+            const detailTitle = document.getElementById("detailTitle");
+            const detailDescription = document.getElementById("detailDescription");
+            const detailClose = document.getElementById("detailClose");
+
+            let activeExpertise = null;
+
+            expertiseButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    const index = parseInt(this.getAttribute('data-index'), 10);
+                    if (Number.isNaN(index) || !expertiseData[index]) return;
+
+                    const item = expertiseData[index];
+
+                    if (activeExpertise === index) {
+                        closeExpertise();
+                        return;
+                    }
+
+                    activeExpertise = index;
+
+                    expertiseButtons.forEach(btn => btn.classList.remove("active"));
+                    this.classList.add("active");
+
+                    detailNumber.textContent = String(index + 1).padStart(2, "0");
+                    detailTitle.textContent = item.title;
+                    detailDescription.textContent = item.description;
+
+                    expertiseDetail.style.display = 'block';
+                    expertiseDetail.classList.add("show");
+                });
+            });
+
+
+            detailClose.addEventListener("click", function () {
+                closeExpertise();
+            });
+
+
+            function closeExpertise() {
+
+                activeExpertise = null;
+
+                expertiseDetail.classList.remove("show");
+
+                expertiseButtons.forEach(button => {
+                    button.classList.remove("active");
+                });
+
+                setTimeout(() => {
+                    if (activeExpertise === null) {
+                        expertiseDetail.style.display = "none";
+                    }
+                }, 350);
+            }
+
+            expertiseButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    if (expertiseDetail.classList.contains("show")) {
+                        expertiseDetail.style.display = "block";
+                    }
+
+                });
+
+            });
+        </script>
+    </body>
+
+    </html>
